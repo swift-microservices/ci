@@ -42,10 +42,10 @@ skill's `delivery.md` states what a repository built its way declares and must p
     `package_test.yml` and `execute_matrix.yml` take no secrets, so they can't fetch private
     dependencies ([swiftlang/github-workflows#59](https://github.com/swiftlang/github-workflows/issues/59)),
     and start no service containers. It keeps `package_test.yml`'s input names, formats and
-    defaults and adds only `postgres_image` and `valkey_image`. It reads only `name`, `runner`,
-    `swift_build.swift_version` and `swift_build.container.image` of the matrix, the fields
-    swiftlang's architecture document defines. Remove it if swiftlang gains secrets and service
-    containers.
+    defaults and adds only `postgres_image`, `valkey_image` and `kafka_image`. It reads only
+    `name`, `runner`, `swift_build.swift_version` and `swift_build.container.image` of the matrix,
+    the fields swiftlang's architecture document defines. Remove it if swiftlang gains secrets and
+    service containers.
   - `foundation_linking.yml`, the image workflows, the deployment adapters and `cleanup_images.yml`
     have no swiftlang counterpart.
   - The Protobuf job runs `bufbuild/buf-action` with lint and breaking only, against the pull
@@ -100,11 +100,16 @@ skill's `delivery.md` states what a repository built its way declares and must p
   the `netrc` build secret, which the Containerfile mounts for `swift package resolve` only.
   swiftlang's workflows can't read it, so Soundness's API breakage and documentation checks and
   the Platforms can't build a package with private dependencies.
-- **Postgres and Valkey.** With `postgres_image`, `tests.yml` starts it as the `postgres` service,
-  with user, password and database `postgres`, and sets `POSTGRES_HOST`, `POSTGRES_PORT`,
+- **Postgres, Valkey and Kafka.** With `postgres_image`, `tests.yml` starts it as the `postgres`
+  service, with user, password and database `postgres`, and sets `POSTGRES_HOST`, `POSTGRES_PORT`,
   `POSTGRES_USER`, `POSTGRES_PASSWORD` and `POSTGRES_DB`. With `valkey_image`, it starts it as the
-  `valkey` service, without TLS or a password, and sets `VALKEY_HOST` and `VALKEY_PORT`. Without
-  them, it starts nothing and sets none.
+  `valkey` service, without TLS or a password, and sets `VALKEY_HOST` and `VALKEY_PORT`. With
+  `kafka_image`, it starts it as the `kafka` service, one plaintext KRaft node that creates topics
+  on first use, and sets `KAFKA_HOST` and `KAFKA_PORT`. The image must be Apache's own
+  (`apache/kafka`): the service is configured through its `KAFKA_*` variables, all of them, since
+  the image drops its default configuration once any is set, and it advertises itself as
+  `kafka:9092`, the address a client is sent to after it bootstraps. Without them, it starts
+  nothing and sets none.
 - **Foundation linking.** No product, library or executable, links `libFoundation`,
   `libFoundationInternationalization` or `lib_FoundationICU`, unless excluded. Builds are dynamic,
   since `ldd` sees nothing in a static binary, and use the committed `Package.resolved` when there
