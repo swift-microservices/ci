@@ -11,7 +11,7 @@
 # - MATRIX_YAML: toolchain_matrix.yml's matrix_yaml output, generated with linux_use_docker.
 # - SWIFT_FLAGS, SWIFT_NIGHTLY_FLAGS: appended to the command on a release or nightly toolchain.
 # - LINUX_ENV_VARS: the tests' own variables (JSON object).
-# - POSTGRES_IMAGE, VALKEY_IMAGE: non-empty when that service runs beside the tests.
+# - POSTGRES_IMAGE, VALKEY_IMAGE, KAFKA_IMAGE: non-empty when that service runs beside the tests.
 # - GITHUB_OUTPUT: set by GitHub Actions.
 
 set -euo pipefail
@@ -45,6 +45,9 @@ if [ -n "$POSTGRES_IMAGE" ]; then
 fi
 if [ -n "$VALKEY_IMAGE" ]; then
   variables=$(jq -c '. + {VALKEY_HOST: "valkey", VALKEY_PORT: "6379"}' <<<"$variables")
+fi
+if [ -n "$KAFKA_IMAGE" ]; then
+  variables=$(jq -c '. + {KAFKA_HOST: "kafka", KAFKA_PORT: "9092"}' <<<"$variables")
 fi
 
 environment=""

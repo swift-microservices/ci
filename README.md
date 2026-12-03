@@ -24,7 +24,7 @@ The pipelines are built from these, which a repository with an unusual need can 
 
 | Building block | Does |
 | --- | --- |
-| `tests.yml` | swiftlang's Linux tests with private dependencies, Postgres and Valkey, which swiftlang's own can't give |
+| `tests.yml` | swiftlang's Linux tests with private dependencies, Postgres, Valkey and Kafka, which swiftlang's own can't give |
 | `foundation_linking.yml` | Fails when a product links Foundation's full library or ICU |
 | `build_image.yml` | Builds, checks and scans the image for each architecture; optionally pushes each by digest |
 | `publish_image.yml` | Tags the pushed images once as `:<commit-sha>` |
@@ -351,6 +351,7 @@ in swiftlang's `soundness.yml`. A switch that turns a job or check on or off is
 | `linux_env_vars` | `'{}'` | Variables the tests read |
 | `postgres_image` | `""` | Postgres started beside the tests, such as `postgres:18-alpine`; the tests read `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_USER`, `POSTGRES_PASSWORD` and `POSTGRES_DB` |
 | `valkey_image` | `""` | Valkey started beside the tests, such as `valkey/valkey:9-alpine`; the tests read `VALKEY_HOST` and `VALKEY_PORT` |
+| `kafka_image` | `""` | Apache Kafka started beside the tests, such as `apache/kafka:4.1.0`; the tests read `KAFKA_HOST` and `KAFKA_PORT` |
 | `linux_static_sdk_build_enabled` | `true` | Build with the Static Linux SDK |
 | `wasm_sdk_build_enabled` | `false` | Build with the Swift SDK for Wasm |
 | `android_sdk_build_enabled` | `false` | Build with the Swift SDK for Android and test on its emulator |
@@ -375,6 +376,7 @@ Secrets: `PACKAGES_TOKEN`.
 | `linux_env_vars` | `'{}'` | Variables the tests read |
 | `postgres_image` | `""` | As `library.yml`'s |
 | `valkey_image` | `""` | As `library.yml`'s |
+| `kafka_image` | `""` | As `library.yml`'s |
 | `format_check_enabled` | `true` | Check formatting against `.swift-format` |
 | `license_header_check_enabled` | `true` | Check license headers against `.license_header_template` |
 | `foundation_linking_check_enabled` | `true` | Run Foundation linking |

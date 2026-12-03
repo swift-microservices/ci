@@ -48,6 +48,10 @@ on:
         type: string
         description: Valkey image started beside the tests, such as valkey/valkey:9-alpine; empty starts none.
         default: ""
+      kafka_image:
+        type: string
+        description: Apache Kafka image started beside the tests, such as apache/kafka:4.1.0; empty starts none.
+        default: ""
       # Soundness, as swiftlang's soundness.yml names its checks.
       format_check_enabled:
         type: boolean
@@ -156,6 +160,7 @@ jobs:
       swift_flags: -Xswiftc -warnings-as-errors --explicit-target-dependency-import-check error
       postgres_image: ${{ inputs.postgres_image }}
       valkey_image: ${{ inputs.valkey_image }}
+      kafka_image: ${{ inputs.kafka_image }}
     secrets:
       PACKAGES_TOKEN: ${{ secrets.PACKAGES_TOKEN }}
 

@@ -53,6 +53,10 @@ on:
         type: string
         description: Valkey image started beside the tests, such as valkey/valkey:9-alpine; empty starts none.
         default: ""
+      kafka_image:
+        type: string
+        description: Apache Kafka image started beside the tests, such as apache/kafka:4.1.0; empty starts none.
+        default: ""
       # Platforms, built by swiftlang's package_test.yml, which can't read private dependencies.
       linux_static_sdk_build_enabled:
         type: boolean
@@ -173,6 +177,7 @@ jobs:
       swift_nightly_flags: ${{ needs.setup.outputs.swift_nightly_flags }}
       postgres_image: ${{ inputs.postgres_image }}
       valkey_image: ${{ inputs.valkey_image }}
+      kafka_image: ${{ inputs.kafka_image }}
     secrets:
       PACKAGES_TOKEN: ${{ secrets.PACKAGES_TOKEN }}
 
