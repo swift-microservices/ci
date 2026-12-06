@@ -48,6 +48,10 @@ skill's `delivery.md` states what a repository built its way declares and must p
     service containers.
   - `foundation_linking.yml`, the image workflows, the deployment adapters and `cleanup_images.yml`
     have no swiftlang counterpart.
+  - `release.yml` creates the release itself, with `create-release.sh`, since a reusable workflow
+    that drops `pull-requests: read` from its job can't list a private repository's pull requests,
+    and a script fetched from another repository's branch isn't pinned. It reads the labels
+    `pull_request_label.yml` requires.
   - The Protobuf job runs `bufbuild/buf-action` with lint and breaking only, against the pull
     request's base in the local clone (`.git#ref=<base sha>`), since the action's default baseline
     clones the repository by URL, which a private repository's checkout without persisted
@@ -204,5 +208,6 @@ skill's `delivery.md` states what a repository built its way declares and must p
 - Every pull request carries one label: `⚠️ semver/major`, `🆕 semver/minor`, `🔨 semver/patch`, or
   `semver/none`. The label check blocks merging without one.
 - Releases are GitHub Releases created by the Release workflow, run by hand on `main`; it
-  computes the next version from the merged pull requests' labels. A major release is cut by hand.
+  computes the next minor or patch version from the labels of the pull requests merged since the
+  latest release, and fails on a major one, which is cut by hand.
 - Callers pin a release's commit; Dependabot's `github-actions` updates move the pins.

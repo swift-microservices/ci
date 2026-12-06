@@ -119,6 +119,14 @@ jobs:
       foundation_linking_check_excluded_products: '["PersistencePostgres"]'
 ```
 
+Release, run by hand on `main`, releases the next version from the labels of the pull requests
+merged since the latest release: `🆕 semver/minor` when any carries it, `🔨 semver/patch` when only
+those or `semver/none` do, and nothing when none needs a release. It fails on `⚠️ semver/major`,
+which is released by hand, as is a repository's first release. The notes are GitHub's generated
+ones, grouped by the repository's `.github/release.yml`. Its job lists the pull requests with
+`pull-requests: read`, which a private repository needs, and runs this repository's own script, at
+the pinned commit.
+
 ## A service
 
 ```yaml
