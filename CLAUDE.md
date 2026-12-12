@@ -81,10 +81,11 @@ skill's `delivery.md` states what a repository built its way declares and must p
 - **Images.** A `Containerfile` (or the file `containerfile` names) builds an image per
   architecture, each once, on a runner of that architecture (linux/arm64 for aarch64, linux/amd64
   for x86_64). The image runs as an unprivileged user, and its entrypoint, or its command when it
-  has none, starts the executable. A pull request loads the image locally and pushes nothing. On
-  the default branch each image is pushed by digest, untagged, pulled back for the checks, so the
-  image checked is the image published, and its digest kept as an artifact; `publish_image.yml`
-  tags them once the tests pass, with `imagetools create --prefer-index=false`: one architecture's
+  has none, starts the executable. A pull request loads the image locally and pushes nothing, or,
+  with `service.yml`'s `pull_request_image_build_enabled: false`, builds none. On the default
+  branch each image is pushed by digest, untagged, pulled back for the checks, so the image
+  checked is the image published, and its digest kept as an artifact; `publish_image.yml` tags
+  them once the tests pass, with `imagetools create --prefer-index=false`: one architecture's
   image keeps its own manifest, several share an index carrying the OCI metadata as annotations. A
   failed run leaves only untagged uploads, which `cleanup_images.yml` deletes. The image isn't
   started in CI; staging is where a release first runs.

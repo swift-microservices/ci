@@ -301,7 +301,7 @@ that only a project's own services use may narrow its matrix to theirs.
 | Foundation linking | Every run | Every run |
 | Protobuf | Pull requests, when `buf.yaml` is at the root | |
 | OpenAPI breakage | | Pull requests, with `openapi_breakage_check_path` |
-| Image | | Every run; pushed by digest on `main` |
+| Image | | Every run, or only outside pull requests with `pull_request_image_build_enabled: false`; pushed by digest on `main` |
 | Publish | | `main`, once Tests, Foundation linking and Image passed |
 | Passed | Every run | Every run |
 
@@ -333,7 +333,10 @@ that only a project's own services use may narrow its matrix to theirs.
   has its libraries left unchecked, with a warning. Each image's SPDX SBOM is kept with the run
   and scanned; a critical vulnerability with a fixed version fails a pull request, while `main`
   reports it, so a vulnerability disclosed after a pull request passed never blocks a deploy or a
-  hotfix. The build passes none of the tests' flags, for the same reason.
+  hotfix. The build passes none of the tests' flags, for the same reason. With
+  `pull_request_image_build_enabled: false`, a pull request skips this, usually its longest job.
+  A change that breaks only the image then fails on `main`, where nothing is published, and a
+  vulnerability is reported there but fails nothing.
 - **Publish** tags the images pushed by digest once as `<image_repository>:<commit-sha>`, a single
   image for one architecture and an index for several, from which each server pulls its own. The
   image checked is the image published, and a commit's tag is never rewritten.
@@ -393,6 +396,7 @@ Secrets: `PACKAGES_TOKEN`.
 | `image_repository` | `""` | Where the image is published; empty is `ghcr.io/<owner>/<repository>`, lowercased |
 | `containerfile` | `Containerfile` | The Containerfile or Dockerfile |
 | `containerfile_target` | `""` | The stage to build; empty builds the last |
+| `pull_request_image_build_enabled` | `true` | Build and check the image on a pull request too; `false` builds it only where it's published |
 
 Secrets: `PACKAGES_TOKEN`, and `REGISTRY_USERNAME` and `REGISTRY_PASSWORD` for a registry other
 than GHCR. Output: `image`, the published `<image_repository>:<commit-sha>@sha256:<hex>`, empty
