@@ -2,9 +2,9 @@
 
 This repository holds reusable GitHub Actions workflows that test, publish and deploy Swift
 libraries and services. The [README](README.md) is their documentation for callers; this file
-records how they're built. Read both before adding or changing a workflow. The
-[swift-microservices-architect](https://github.com/swift-microservices/swift-microservices-architect-skill)
-skill's `delivery.md` states what a repository built its way declares and must pass.
+records how they're built. Read both before adding or changing a workflow. The `delivery` skill of
+[swift-server-skills](https://github.com/swift-microservices/swift-server-skills) states what a
+repository built its way declares and must pass.
 
 ## Shape
 
